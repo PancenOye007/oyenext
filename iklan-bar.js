@@ -1,17 +1,14 @@
 /**
- * 🛑 THE SOCIAL BAR TRAP (PHANTOM PROTOCOL V.3 - REAL BANNER) 🛑
+ * 🛑 THE SOCIAL BAR TRAP (PHANTOM PROTOCOL V.3 - SMART COOLDOWN) 🛑
  */
 (function() {
     // 1. GUDANG AMUNISI (MULTI-ROTASI)
-    
-    // Rotasi URL Social Bar
     const SOCIAL_BAR_URLS = [
         "https://pl16052046.profitablecpmratenetwork.com/10/da/2e/10da2e87caf952bed030dcb23768c37b.js",
         "https://pl29046255.profitablecpmratenetwork.com/7d/7b/fe/7d7bfebee132e15a522415e8c66eb4c9.js",
         "https://pl29046249.profitablecpmratenetwork.com/1d/aa/b8/1daab851f3258227e27eb723d897be96.js"
     ];
     
-    // Rotasi Direct Link (Pop-under Cadangan)
     const DIRECT_LINKS = [
         "https://www.effectivegatecpm.com/s15nzb96e?key=9cc6829d33a9e899d03bb9a04d01a9b0",
         "https://www.effectivegatecpm.com/ra4reyrd9u?key=10a935ece102d81a81065359b1c7edac",
@@ -22,13 +19,11 @@
         "https://www.profitablecpmratenetwork.com/dcy7c3jpv?key=69b42ceba8a121536e80e232dcaaaf61"
     ];
     
-    // ROTASI KODE KEY BANNER 250x300 ADSTERRA ASLI!
     const BANNER_KEYS = [
         "a572c62d1d71dd22322a118134b14691", 
         "90c0a814daf2ab1a1c10cdfdf08e53e7"  
     ];
 
-    // Rotasi Gambar Profil
     const PROFILE_PICS = [
         "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYSgOyWaIakV8zVKF7pFo5NnRUWvGLxOauPAoezNWBNAw3L_wZDteJGSYRjCf8HR49hOdgkHi1a6yfIGhs804JFctskrwj6vYL6S26uria83j5BAIgBmZMXm6P-wTLiHOeJyO8dCd1gSZivh18T4wk1lZ70uXZZZwCAKhXops7EvzsDwa-12qZKzzgdopq/s709/meeigth.png",
         "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCcdl4EUPTunIcYmsahzlcbcFe6M7rCI6CLtHxZgdkQzbARNdn6kZTM3tEKM7l5EtBlneaa52pdzSkdkZ5cIkX3wSC2m2l2LExfaGpg5kedj4TL9sfG6RoTFguXI5_n4Kucr-dKyfc402maxlKnZLw3kCEzpgeDj34HsGdJ_KbhndMJakcTGMF3F04Tlhs/s850/mefive.png",
@@ -48,19 +43,17 @@
     const RANDOM_BANNER_KEY = BANNER_KEYS[Math.floor(Math.random() * BANNER_KEYS.length)];
     const RANDOM_PROFILE = PROFILE_PICS[Math.floor(Math.random() * PROFILE_PICS.length)];
 
-    // 2. KONFIGURASI WAKTU
-    const COOLDOWN_HOURS = 6;
-    const TIMER_MS = 150000; // Waktu tunggu natural (2.5 Menit)
-
-    const now = new Date().getTime();
-    const lastRun = localStorage.getItem('sb_trap_cooldown');
-    if (lastRun && (now - lastRun < COOLDOWN_HOURS * 60 * 60 * 1000)) return; 
+    // 2. KONFIGURASI WAKTU & COOLDOWN VIGNETTE
+    const VIGNETTE_COOLDOWN_HOURS = 4; 
+    const TIMER_MS = 3000; // Social Bar Muncul dalam 3 Detik!
 
     let isSocialBarInjected = false;
     let isVignetteShown = false;
-    window.socialBarSuccess = false; // Sinyal Komunikasi ke Bot Python
+    
+    // Variabel Deteksi Bot/Human
+    window.socialBarSuccess = false; 
 
-    // 3. KAMUS UNIVERSAL (AUTO-TRANSLATE BERDASARKAN IP)
+    // 3. KAMUS UNIVERSAL
     const userLang = (navigator.language || navigator.userLanguage).slice(0, 2).toLowerCase();
     const langDict = {
         "id": ["Tunggu! Jangan pergi sebelum lihat penawaran spesial ini!", "Sabar, ada kejutan manis yang menunggumu.", "Kok buru-buru? Cek yang satu ini sebelum pergi!"],
@@ -74,7 +67,7 @@
     const activePhrases = langDict[userLang] || langDict["en"];
     const randomText = activePhrases[Math.floor(Math.random() * activePhrases.length)];
 
-    // 4. LOGIKA EKSEKUSI SOCIAL BAR
+    // 4. INJEKSI SOCIAL BAR (SELALU MUNCUL TANPA COOLDOWN)
     function injectSocialBar() {
         if (isSocialBarInjected) return;
         isSocialBarInjected = true;
@@ -82,9 +75,7 @@
         scriptEl.type = 'text/javascript';
         scriptEl.src = RANDOM_SB; 
         document.body.appendChild(scriptEl);
-        localStorage.setItem('sb_trap_cooldown', new Date().getTime());
     }
-
     const waitTimer = setTimeout(() => { injectSocialBar(); }, TIMER_MS);
 
     // 5. CSS & HTML VIGNETTE
@@ -118,17 +109,12 @@
     const vignetteBox = document.querySelector(".gh-box");
     const adContainer = document.getElementById("gh-ad-container");
 
-    // 6. FUNGSI INJEKSI ADSTERRA KE DALAM RUANG KACA (IFRAME)
+    // 6. INJEKSI BANNER ADSTERRA KE DALAM VIGNETTE
     function loadRealAdsterraBanner() {
         if (adContainer.innerHTML !== "") return; 
-        
         const iframe = document.createElement('iframe');
-        iframe.width = "300";
-        iframe.height = "250";
-        iframe.frameBorder = "0";
-        iframe.scrolling = "no";
+        iframe.width = "300"; iframe.height = "250"; iframe.frameBorder = "0"; iframe.scrolling = "no";
         adContainer.appendChild(iframe);
-
         const iframeDoc = iframe.contentWindow.document;
         iframeDoc.open();
         iframeDoc.write(`
@@ -142,22 +128,38 @@
         iframeDoc.close();
     }
 
-    // 7. LOGIKA EXIT & POP-UNDER TRAP
+    // 7. LOGIKA CERDAS: COOLDOWN 4 JAM & DOUBLE POP-UNDER PREVENTION
     function triggerTrap(e) {
         e.preventDefault(); e.stopPropagation();
         vignetteEl.style.opacity = "0";
         vignetteBox.style.transform = "scale(0.8)";
         setTimeout(() => { vignetteEl.style.display = "none"; }, 400);
-        
-        clearTimeout(waitTimer); 
-        injectSocialBar();
 
-        if (window.socialBarSuccess === true) {
-            console.log("Safe Exit. No double pop-under.");
-        } else {
+        // Cek status keberhasilan Pop-under Social Bar
+        const sbSuccess = window.socialBarSuccess || localStorage.getItem('sb_popped') === 'true';
+
+        // Cek Cooldown 4 Jam untuk Pop-Under Cadangan
+        const nowTime = new Date().getTime();
+        const lastPop = localStorage.getItem('vignette_pop_last');
+        const fourHours = VIGNETTE_COOLDOWN_HOURS * 60 * 60 * 1000;
+        const canPopVignette = !lastPop || (nowTime - lastPop > fourHours);
+
+        if (sbSuccess) {
+            console.log("Safe Exit. Social Bar pop-under already exploded before.");
+        } else if (canPopVignette) {
+            console.log("Vignette Pop-Under Executed!");
+            localStorage.setItem('vignette_pop_last', nowTime);
             window.open(RANDOM_DL, '_blank'); 
+        } else {
+            console.log("Safe Exit. Vignette Pop-Under is on 4-hour cooldown.");
         }
     }
+
+    // Eksekusi fungsi ini dari Console/Bot untuk mematikan pop-under cadangan permanen
+    window.markSocialBarSuccess = function() {
+        window.socialBarSuccess = true;
+        localStorage.setItem('sb_popped', 'true');
+    };
 
     document.getElementById("gh-close-btn").addEventListener('click', triggerTrap);
     vignetteEl.addEventListener('click', function(e) {
@@ -167,7 +169,9 @@
     // 8. PEMICU VIGNETTE
     function showVignette() {
         let rollDice = Math.random() < 0.5;
-        if (!isVignetteShown && (rollDice || !window.socialBarSuccess)) {
+        // Tampilkan Vignette jika ada peluang ATAU jika Social Bar belum pernah meledak
+        const sbSuccess = window.socialBarSuccess || localStorage.getItem('sb_popped') === 'true';
+        if (!isVignetteShown && (rollDice || !sbSuccess)) {
             isVignetteShown = true;
             loadRealAdsterraBanner(); 
             vignetteEl.style.display = "flex";
